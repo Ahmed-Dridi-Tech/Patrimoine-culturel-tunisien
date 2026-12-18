@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Mini-projet Web Sémantique — Patrimoine culturel tunisien
 
 **Matière :** Web Sémantique (Mme Ahlem Tayachi) — BDBI 3 TA / BDIA 3 TA — binôme
@@ -95,3 +96,7 @@ Erreurs JSON propres : 400 (paramètre invalide), 404 (id inconnu / route), 405,
 ## 9. Déclaration IA générative
 
 Le code et la structure de ce projet ont été produits avec l'aide d'un assistant IA (Claude). À déclarer sur la diapo 1 ; **vous devez pouvoir expliquer chaque fichier**.
+=======
+# Patrimoine-culturel-tunisien
+Documentation and resources about Tunisian cultural heritage
+>>>>>>> 7964a780219298aef32dd9d1695356e8ea0af701
