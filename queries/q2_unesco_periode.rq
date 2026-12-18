@@ -1,0 +1,7 @@
+# Q2 (facile+) - Sites UNESCO inscrits dans une periode (FILTER sur litteraux numeriques)
+PREFIX ex: <http://example.org/patrimoine#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?nom ?annee WHERE {
+  ?s rdfs:label ?nom ; ex:inscribedUNESCO ?annee .
+  FILTER(?annee >= 1979 && ?annee <= 1988)
+} ORDER BY ?annee ?nom

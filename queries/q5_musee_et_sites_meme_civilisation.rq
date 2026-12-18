@@ -1,0 +1,9 @@
+# Q5 (difficile) - Musees qui exposent des objets d'une civilisation ET situes dans un gouvernorat
+# qui contient un site construit par cette meme civilisation (jointure multi-motifs + DISTINCT)
+PREFIX ex: <http://example.org/patrimoine#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?musee ?gouvernorat ?civilisation ?siteLie WHERE {
+  ?m a ex:Museum ; rdfs:label ?musee ; ex:locatedIn ?g ; ex:displaysArtifactsFrom ?c .
+  ?g rdfs:label ?gouvernorat . ?c rdfs:label ?civilisation .
+  ?s ex:builtBy ?c ; rdfs:label ?siteLie ; ex:partOf*/ex:locatedIn ?g .
+} ORDER BY ?gouvernorat ?musee ?civilisation

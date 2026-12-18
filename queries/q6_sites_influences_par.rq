@@ -1,0 +1,5 @@
+# Q6 (moyen) - Sites influences par une civilisation : AVEC inference, builtBy => influencedBy (sous-propriete)
+# Remplacer ex:Roman par une autre civilisation. SANS inference : seuls les triplets explicites ressortent.
+PREFIX ex: <http://example.org/patrimoine#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?nom WHERE { ?s ex:influencedBy ex:Roman ; rdfs:label ?nom } ORDER BY ?nom

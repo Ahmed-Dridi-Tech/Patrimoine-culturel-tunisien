@@ -1,0 +1,139 @@
+@prefix ex:      <http://example.org/patrimoine#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix geo:     <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+
+# =====================================================================
+#  DONNEES BRUTES (volontairement "pauvres" : peu de rdf:type explicites,
+#  pour que l'inference RDFS (domain/range/subClassOf) ait un effet visible)
+#  Donnees d'exemple saisies a la main - dates/coordonnees approximatives,
+#  a verifier / remplacer par vos sources avant la soutenance.
+# =====================================================================
+
+# ----- Gouvernorats (volontairement SANS rdf:type : deduit via rdfs:range de ex:locatedIn)
+ex:Tunis      rdfs:label "Tunis"@fr .
+ex:Mahdia     rdfs:label "Mahdia"@fr .
+ex:Beja       rdfs:label "Beja"@fr .
+ex:Kairouan   rdfs:label "Kairouan"@fr .
+ex:Sousse     rdfs:label "Sousse"@fr .
+ex:Monastir   rdfs:label "Monastir"@fr .
+ex:Jendouba   rdfs:label "Jendouba"@fr .
+ex:Kasserine  rdfs:label "Kasserine"@fr .
+ex:Nabeul     rdfs:label "Nabeul"@fr .
+ex:Bizerte    rdfs:label "Bizerte"@fr .
+ex:Tataouine  rdfs:label "Tataouine"@fr .
+
+# ----- Civilisations (SANS rdf:type : deduit via rdfs:range de ex:builtBy / influencedBy)
+ex:Phoenician  rdfs:label "Civilisation phenicienne / punique"@fr .
+ex:Roman       rdfs:label "Civilisation romaine"@fr .
+ex:Byzantine   rdfs:label "Civilisation byzantine"@fr .
+ex:ArabIslamic rdfs:label "Civilisation arabo-islamique"@fr .
+ex:Berber      rdfs:label "Civilisation amazighe (berbere)"@fr .
+
+# ----- Personnes (foaf:Person reutilise)
+ex:Dido a ex:Ruler ; foaf:name "Didon (Elyssa)" ;
+    rdfs:comment "Fondatrice legendaire de Carthage"@fr .
+ex:UqbaIbnNafi a ex:Ruler ; foaf:name "Uqba ibn Nafi" .
+ex:ZiyadatAllahI a ex:Ruler ; foaf:name "Ziyadat Allah Ier (emir aghlabide)" .
+ex:HarthamaIbnAyan a ex:Ruler ; foaf:name "Harthama ibn A'yan" .
+
+# ----- Sites archeologiques
+ex:Carthage a ex:ArchaeologicalSite ; rdfs:label "Site archeologique de Carthage"@fr ;
+    ex:locatedIn ex:Tunis ; ex:builtBy ex:Phoenician ; ex:influencedBy ex:Roman ;
+    ex:foundedBy ex:Dido ; ex:foundedYear -814 ; ex:inscribedUNESCO 1979 ;
+    geo:lat 36.8528 ; geo:long 10.3233 ;
+    ex:nearbySite ex:MedinaTunis .
+
+ex:Dougga a ex:ArchaeologicalSite ; rdfs:label "Dougga (Thugga)"@fr ;
+    ex:locatedIn ex:Beja ; ex:builtBy ex:Roman ; ex:influencedBy ex:Berber ;
+    ex:inscribedUNESCO 1997 ; geo:lat 36.4233 ; geo:long 9.2203 .
+
+ex:BullaRegia a ex:ArchaeologicalSite ; rdfs:label "Bulla Regia"@fr ;
+    ex:locatedIn ex:Jendouba ; ex:builtBy ex:Roman ;
+    geo:lat 36.5578 ; geo:long 8.7556 .
+
+ex:Sbeitla a ex:ArchaeologicalSite ; rdfs:label "Sbeitla (Sufetula)"@fr ;
+    ex:locatedIn ex:Kasserine ; ex:builtBy ex:Roman ; ex:influencedBy ex:Byzantine ;
+    geo:lat 35.2331 ; geo:long 9.1247 .
+
+ex:Kerkouane a ex:ArchaeologicalSite ; rdfs:label "Kerkouane"@fr ;
+    ex:locatedIn ex:Nabeul ; ex:builtBy ex:Phoenician ; ex:inscribedUNESCO 1985 ;
+    geo:lat 36.9486 ; geo:long 11.0953 .
+
+ex:Utica a ex:ArchaeologicalSite ; rdfs:label "Utique"@fr ;
+    ex:locatedIn ex:Bizerte ; ex:builtBy ex:Phoenician ; ex:influencedBy ex:Roman ;
+    geo:lat 37.0608 ; geo:long 10.0625 ;
+    ex:nearbySite ex:Carthage .
+
+# ----- Medinas
+ex:MedinaTunis a ex:Medina ; rdfs:label "Medina de Tunis"@fr ;
+    ex:locatedIn ex:Tunis ; ex:builtBy ex:ArabIslamic ; ex:foundedYear 698 ;
+    ex:inscribedUNESCO 1979 ; geo:lat 36.7983 ; geo:long 10.1708 .
+
+ex:MedinaKairouan a ex:Medina ; rdfs:label "Medina de Kairouan"@fr ;
+    ex:locatedIn ex:Kairouan ; ex:builtBy ex:ArabIslamic ; ex:foundedBy ex:UqbaIbnNafi ;
+    ex:foundedYear 670 ; ex:inscribedUNESCO 1988 ;
+    geo:lat 35.6781 ; geo:long 10.0963 .
+
+ex:MedinaSousse a ex:Medina ; rdfs:label "Medina de Sousse"@fr ;
+    ex:locatedIn ex:Sousse ; ex:builtBy ex:ArabIslamic ; ex:influencedBy ex:Byzantine ;
+    ex:inscribedUNESCO 1988 ; geo:lat 35.8256 ; geo:long 10.6369 .
+
+# ----- Monuments (ex:partOf permet les chemins de propriete en SPARQL)
+ex:ZitounaMosque a ex:Monument ; rdfs:label "Mosquee Zitouna"@fr ;
+    ex:partOf ex:MedinaTunis ; ex:builtBy ex:ArabIslamic ; ex:foundedYear 732 .
+
+ex:GreatMosqueKairouan a ex:Monument ; rdfs:label "Grande Mosquee de Kairouan"@fr ;
+    ex:partOf ex:MedinaKairouan ; ex:builtBy ex:ArabIslamic ;
+    ex:foundedBy ex:UqbaIbnNafi ; ex:foundedYear 670 .
+
+ex:RibatSousse a ex:Monument ; rdfs:label "Ribat de Sousse"@fr ;
+    ex:partOf ex:MedinaSousse ; ex:builtBy ex:ArabIslamic ;
+    ex:foundedBy ex:ZiyadatAllahI ; ex:foundedYear 821 .
+
+ex:RibatMonastir a ex:Monument ; rdfs:label "Ribat de Monastir"@fr ;
+    ex:locatedIn ex:Monastir ; ex:builtBy ex:ArabIslamic ;
+    ex:foundedBy ex:HarthamaIbnAyan ; ex:foundedYear 796 .
+
+ex:AmphitheatreElJem a ex:Monument ; rdfs:label "Amphitheatre d'El Jem"@fr ;
+    ex:locatedIn ex:Mahdia ; ex:builtBy ex:Roman ; ex:foundedYear 238 ;
+    ex:inscribedUNESCO 1979 ; geo:lat 35.2963 ; geo:long 10.7068 .
+
+ex:CarthageRomanTheatre a ex:Monument ; rdfs:label "Theatre romain de Carthage"@fr ;
+    ex:partOf ex:Carthage ; ex:builtBy ex:Roman .
+
+ex:KsarOuledSoltane a ex:Monument ; rdfs:label "Ksar Ouled Soltane"@fr ;
+    ex:locatedIn ex:Tataouine ; ex:builtBy ex:Berber .
+
+# ----- Musees (rdf:type volontairement ABSENT sur certains : deduit via domain de ex:displaysArtifactsFrom)
+ex:BardoMuseum rdfs:label "Musee national du Bardo"@fr ;
+    ex:locatedIn ex:Tunis ;
+    ex:displaysArtifactsFrom ex:Roman , ex:Phoenician , ex:ArabIslamic ;
+    ex:nearbySite ex:MedinaTunis .
+
+ex:CarthageMuseum a ex:Museum ; rdfs:label "Musee national de Carthage"@fr ;
+    ex:locatedIn ex:Tunis ; ex:displaysArtifactsFrom ex:Phoenician , ex:Roman .
+
+ex:ElJemMuseum rdfs:label "Musee archeologique d'El Jem"@fr ;
+    ex:locatedIn ex:Mahdia ; ex:displaysArtifactsFrom ex:Roman ;
+    ex:nearbySite ex:AmphitheatreElJem .
+
+ex:SousseMuseum a ex:Museum ; rdfs:label "Musee archeologique de Sousse"@fr ;
+    ex:locatedIn ex:Sousse ; ex:displaysArtifactsFrom ex:Roman , ex:Byzantine ;
+    ex:nearbySite ex:MedinaSousse .
+
+ex:RaqqadaMuseum a ex:Museum ; rdfs:label "Musee des arts islamiques de Raqqada"@fr ;
+    ex:locatedIn ex:Kairouan ; ex:displaysArtifactsFrom ex:ArabIslamic ;
+    ex:nearbySite ex:MedinaKairouan .
+
+# ----- Festivals (aucun rdf:type : deduit via domain de ex:hostedIn)
+ex:FestivalCarthage rdfs:label "Festival international de Carthage"@fr ;
+    ex:hostedIn ex:CarthageRomanTheatre ; ex:firstEditionYear 1964 .
+
+ex:FestivalElJem rdfs:label "Festival international de musique symphonique d'El Jem"@fr ;
+    ex:hostedIn ex:AmphitheatreElJem .
+
+ex:FestivalMedina rdfs:label "Festival de la Medina de Tunis"@fr ;
+    ex:hostedIn ex:MedinaTunis .

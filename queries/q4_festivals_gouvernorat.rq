@@ -1,0 +1,8 @@
+# Q4 (moyen+) - Festivals et gouvernorat de leur lieu, en remontant la hierarchie partOf (property path)
+PREFIX ex: <http://example.org/patrimoine#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?festival ?lieu ?gouvernorat WHERE {
+  ?f a ex:Festival ; rdfs:label ?festival ; ex:hostedIn ?l .
+  ?l rdfs:label ?lieu .
+  ?l ex:partOf*/ex:locatedIn ?g . ?g rdfs:label ?gouvernorat .
+} ORDER BY ?festival

@@ -1,0 +1,8 @@
+# Q3 (moyen) - Nombre de sites par gouvernorat (GROUP BY / COUNT / HAVING)
+PREFIX ex: <http://example.org/patrimoine#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?gouvernorat (COUNT(DISTINCT ?site) AS ?nbSites) WHERE {
+  ?site a ex:HeritageSite ; ex:partOf*/ex:locatedIn ?g .
+  ?g rdfs:label ?gouvernorat .
+} GROUP BY ?gouvernorat HAVING (COUNT(DISTINCT ?site) >= 1)
+ORDER BY DESC(?nbSites) ?gouvernorat

@@ -1,0 +1,6 @@
+# Q7 (ASK) - Existe-t-il un site fonde avant J.-C. dans un gouvernorat ayant un musee ?
+PREFIX ex: <http://example.org/patrimoine#>
+ASK {
+  ?s a ex:HeritageSite ; ex:foundedYear ?y ; ex:locatedIn ?g . FILTER(?y < 0)
+  ?m a ex:Museum ; ex:locatedIn ?g .
+}

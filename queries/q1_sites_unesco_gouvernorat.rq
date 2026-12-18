@@ -1,0 +1,9 @@
+# Q1 (facile) - Tous les sites patrimoniaux avec leur gouvernorat et leur annee UNESCO (optionnelle)
+# Necessite l'inference (types HeritageSite). Sites sans locatedIn direct : via partOf*.
+PREFIX ex: <http://example.org/patrimoine#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?site ?nom ?gouvernorat ?anneeUnesco WHERE {
+  ?site a ex:HeritageSite ; rdfs:label ?nom .
+  ?site ex:partOf* ?racine . ?racine ex:locatedIn ?g . ?g rdfs:label ?gouvernorat .
+  OPTIONAL { ?site ex:inscribedUNESCO ?anneeUnesco }
+} ORDER BY ?gouvernorat ?nom

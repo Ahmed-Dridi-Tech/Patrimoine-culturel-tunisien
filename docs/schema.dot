@@ -1,0 +1,35 @@
+digraph G {
+  rankdir=BT; fontname="Helvetica"; nodesep=0.5; ranksep=0.7; splines=true;
+  node [shape=plaintext fontname="Helvetica" fontsize=11];
+  edge [fontname="Helvetica" fontsize=9];
+
+  Place [label=<<table border="1" cellborder="0" cellspacing="0" bgcolor="#E8F0FE"><tr><td><b>ex:Place</b></td></tr><hr/><tr><td align="left">foundedYear : xsd:integer</td></tr></table>>];
+  Heritage [label=<<table border="1" cellborder="0" cellspacing="0" bgcolor="#E8F0FE"><tr><td><b>ex:HeritageSite</b></td></tr><hr/><tr><td align="left">inscribedUNESCO : xsd:integer</td></tr></table>>];
+  Arch [label=<<table border="1" cellborder="0" bgcolor="#E8F0FE"><tr><td><b>ex:ArchaeologicalSite</b></td></tr></table>>];
+  Medina [label=<<table border="1" cellborder="0" bgcolor="#E8F0FE"><tr><td><b>ex:Medina</b></td></tr></table>>];
+  Monu [label=<<table border="1" cellborder="0" bgcolor="#E8F0FE"><tr><td><b>ex:Monument</b></td></tr></table>>];
+  Unesco [label=<<table border="1" cellborder="0" bgcolor="#FFF4CE"><tr><td><b>ex:UNESCOSite</b></td></tr><tr><td><i>(rule R5)</i></td></tr></table>>];
+  Museum [label=<<table border="1" cellborder="0" bgcolor="#E8F0FE"><tr><td><b>ex:Museum</b></td></tr></table>>];
+  Gov [label=<<table border="1" cellborder="0" bgcolor="#E6F4EA"><tr><td><b>ex:Governorate</b></td></tr></table>>];
+  Civ [label=<<table border="1" cellborder="0" bgcolor="#E6F4EA"><tr><td><b>ex:Civilization</b></td></tr></table>>];
+  Fest [label=<<table border="1" cellborder="0" bgcolor="#E6F4EA"><tr><td><b>ex:Festival</b></td></tr><hr/><tr><td align="left">firstEditionYear : xsd:integer</td></tr></table>>];
+  Person [label=<<table border="1" cellborder="0" bgcolor="#FCE8E6"><tr><td><b>foaf:Person</b></td></tr><hr/><tr><td align="left">foaf:name : xsd:string</td></tr></table>>];
+  Ruler [label=<<table border="1" cellborder="0" bgcolor="#FCE8E6"><tr><td><b>ex:Ruler</b></td></tr></table>>];
+
+  # rdfs:subClassOf
+  edge [arrowhead=empty color="#1a73e8" fontcolor="#1a73e8" style=solid];
+  Heritage -> Place; Museum -> Place; Arch -> Heritage; Medina -> Heritage; Monu -> Heritage; Unesco -> Heritage;
+  Ruler -> Person;
+
+  # object properties
+  edge [arrowhead=vee color="#444444" fontcolor="#222222"];
+  Place -> Gov [label="ex:locatedIn"];
+  Place -> Place [label="ex:partOf / ex:nearbySite"];
+  Heritage -> Civ [label="ex:influencedBy\n(builtBy ⊑ influencedBy)"];
+  Heritage -> Person [label="ex:linkedToPerson\n(foundedBy ⊑ linkedToPerson; range Ruler)"];
+  Museum -> Civ [label="ex:displaysArtifactsFrom"];
+  Fest -> Place [label="ex:hostedIn"];
+
+  subgraph cluster_leg { label="Légende"; fontsize=10; style=dashed; color="#999999";
+    L1 [shape=plaintext label=<<table border="0" cellborder="0"><tr><td>— ▷ bleu : rdfs:subClassOf</td></tr><tr><td>— &gt; gris : propriété (rdfs:domain → rdfs:range)</td></tr><tr><td>⊑ : rdfs:subPropertyOf</td></tr><tr><td>bleu = lieux ; vert = autres classes ; rouge = FOAF ; jaune = classe de la règle R5</td></tr></table>>]; }
+}

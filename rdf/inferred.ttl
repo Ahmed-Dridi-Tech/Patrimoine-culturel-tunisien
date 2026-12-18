@@ -1,0 +1,137 @@
+@prefix ex: <http://example.org/patrimoine#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+ex:AmphitheatreElJem a ex:HeritageSite,
+        ex:Place,
+        ex:UNESCOSite ;
+    ex:influencedBy ex:Roman .
+
+ex:BardoMuseum a ex:Museum,
+        ex:Place .
+
+ex:Beja a ex:Governorate .
+
+ex:Bizerte a ex:Governorate .
+
+ex:BullaRegia a ex:HeritageSite,
+        ex:Place ;
+    ex:influencedBy ex:Roman .
+
+ex:Byzantine a ex:Civilization .
+
+ex:Carthage a ex:HeritageSite,
+        ex:Place,
+        ex:UNESCOSite ;
+    ex:influencedBy ex:Phoenician ;
+    ex:linkedToPerson ex:Dido .
+
+ex:CarthageMuseum a ex:Place .
+
+ex:CarthageRomanTheatre a ex:HeritageSite,
+        ex:Place ;
+    ex:influencedBy ex:Roman .
+
+ex:Dougga a ex:HeritageSite,
+        ex:Place,
+        ex:UNESCOSite ;
+    ex:influencedBy ex:Roman .
+
+ex:ElJemMuseum a ex:Museum,
+        ex:Place .
+
+ex:FestivalCarthage a ex:Festival .
+
+ex:FestivalElJem a ex:Festival .
+
+ex:FestivalMedina a ex:Festival .
+
+ex:GreatMosqueKairouan a ex:HeritageSite,
+        ex:Place ;
+    ex:influencedBy ex:ArabIslamic ;
+    ex:linkedToPerson ex:UqbaIbnNafi .
+
+ex:Jendouba a ex:Governorate .
+
+ex:Kairouan a ex:Governorate .
+
+ex:Kasserine a ex:Governorate .
+
+ex:Kerkouane a ex:HeritageSite,
+        ex:Place,
+        ex:UNESCOSite ;
+    ex:influencedBy ex:Phoenician .
+
+ex:KsarOuledSoltane a ex:HeritageSite,
+        ex:Place ;
+    ex:influencedBy ex:Berber .
+
+ex:Mahdia a ex:Governorate .
+
+ex:MedinaKairouan a ex:HeritageSite,
+        ex:Place,
+        ex:UNESCOSite ;
+    ex:influencedBy ex:ArabIslamic ;
+    ex:linkedToPerson ex:UqbaIbnNafi .
+
+ex:MedinaSousse a ex:HeritageSite,
+        ex:Place,
+        ex:UNESCOSite ;
+    ex:influencedBy ex:ArabIslamic .
+
+ex:MedinaTunis a ex:HeritageSite,
+        ex:Place,
+        ex:UNESCOSite ;
+    ex:influencedBy ex:ArabIslamic .
+
+ex:Monastir a ex:Governorate .
+
+ex:Nabeul a ex:Governorate .
+
+ex:RaqqadaMuseum a ex:Place .
+
+ex:RibatMonastir a ex:HeritageSite,
+        ex:Place ;
+    ex:influencedBy ex:ArabIslamic ;
+    ex:linkedToPerson ex:HarthamaIbnAyan .
+
+ex:RibatSousse a ex:HeritageSite,
+        ex:Place ;
+    ex:influencedBy ex:ArabIslamic ;
+    ex:linkedToPerson ex:ZiyadatAllahI .
+
+ex:Sbeitla a ex:HeritageSite,
+        ex:Place ;
+    ex:influencedBy ex:Roman .
+
+ex:Sousse a ex:Governorate .
+
+ex:SousseMuseum a ex:Place .
+
+ex:Tataouine a ex:Governorate .
+
+ex:Tunis a ex:Governorate .
+
+ex:Utica a ex:HeritageSite,
+        ex:Place ;
+    ex:influencedBy ex:Phoenician .
+
+ex:ZitounaMosque a ex:HeritageSite,
+        ex:Place ;
+    ex:influencedBy ex:ArabIslamic .
+
+ex:Berber a ex:Civilization .
+
+ex:Dido a foaf:Person .
+
+ex:HarthamaIbnAyan a foaf:Person .
+
+ex:ZiyadatAllahI a foaf:Person .
+
+ex:UqbaIbnNafi a foaf:Person .
+
+ex:Phoenician a ex:Civilization .
+
+ex:Roman a ex:Civilization .
+
+ex:ArabIslamic a ex:Civilization .
+

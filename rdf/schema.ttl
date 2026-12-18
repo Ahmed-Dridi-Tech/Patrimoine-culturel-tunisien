@@ -1,0 +1,73 @@
+@prefix ex:      <http://example.org/patrimoine#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix geo:     <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+
+# =====================================================================
+#  VOCABULAIRE RDFS - Patrimoine culturel tunisien
+#  Vocabulaires reutilises : FOAF (foaf:Person, foaf:name),
+#                            WGS84 (geo:lat, geo:long), rdfs:label
+# =====================================================================
+
+# ---------------------------- CLASSES --------------------------------
+ex:Place            a rdfs:Class ; rdfs:label "Lieu"@fr .
+ex:HeritageSite     a rdfs:Class ; rdfs:label "Site patrimonial"@fr ;
+                    rdfs:subClassOf ex:Place .
+ex:ArchaeologicalSite a rdfs:Class ; rdfs:label "Site archeologique"@fr ;
+                    rdfs:subClassOf ex:HeritageSite .
+ex:Medina           a rdfs:Class ; rdfs:label "Medina"@fr ;
+                    rdfs:subClassOf ex:HeritageSite .
+ex:Monument         a rdfs:Class ; rdfs:label "Monument"@fr ;
+                    rdfs:subClassOf ex:HeritageSite .
+ex:UNESCOSite       a rdfs:Class ; rdfs:label "Site inscrit a l'UNESCO"@fr ;
+                    rdfs:subClassOf ex:HeritageSite .
+ex:Museum           a rdfs:Class ; rdfs:label "Musee"@fr ;
+                    rdfs:subClassOf ex:Place .
+ex:Governorate      a rdfs:Class ; rdfs:label "Gouvernorat"@fr .
+ex:Civilization     a rdfs:Class ; rdfs:label "Civilisation"@fr .
+ex:Festival         a rdfs:Class ; rdfs:label "Festival"@fr .
+ex:Ruler            a rdfs:Class ; rdfs:label "Souverain / fondateur"@fr ;
+                    rdfs:subClassOf foaf:Person .      # reutilisation FOAF
+
+# --------------------- PROPRIETES D'OBJET ----------------------------
+ex:locatedIn a rdf:Property ; rdfs:label "situe dans"@fr ;
+    rdfs:domain ex:Place ; rdfs:range ex:Governorate .
+
+ex:partOf a rdf:Property ; rdfs:label "fait partie de"@fr ;
+    rdfs:domain ex:Place ; rdfs:range ex:Place .
+
+ex:nearbySite a rdf:Property ; rdfs:label "a proximite de"@fr ;
+    rdfs:domain ex:Place ; rdfs:range ex:Place .
+
+# hierarchie de proprietes : builtBy  ->  influencedBy
+ex:influencedBy a rdf:Property ; rdfs:label "influence par"@fr ;
+    rdfs:domain ex:HeritageSite ; rdfs:range ex:Civilization .
+
+ex:builtBy a rdf:Property ; rdfs:label "construit par"@fr ;
+    rdfs:subPropertyOf ex:influencedBy .
+
+# hierarchie de proprietes : foundedBy  ->  linkedToPerson
+ex:linkedToPerson a rdf:Property ; rdfs:label "lie a la personne"@fr ;
+    rdfs:domain ex:HeritageSite ; rdfs:range foaf:Person .
+
+ex:foundedBy a rdf:Property ; rdfs:label "fonde par"@fr ;
+    rdfs:subPropertyOf ex:linkedToPerson ;
+    rdfs:range ex:Ruler .
+
+ex:displaysArtifactsFrom a rdf:Property ; rdfs:label "expose des objets de"@fr ;
+    rdfs:domain ex:Museum ; rdfs:range ex:Civilization .
+
+ex:hostedIn a rdf:Property ; rdfs:label "se deroule a"@fr ;
+    rdfs:domain ex:Festival ; rdfs:range ex:Place .
+
+# ------------------- PROPRIETES DE DONNEES ---------------------------
+ex:foundedYear a rdf:Property ; rdfs:label "annee de fondation (negatif = av. J.-C.)"@fr ;
+    rdfs:domain ex:Place ; rdfs:range xsd:integer .
+
+ex:inscribedUNESCO a rdf:Property ; rdfs:label "annee d'inscription UNESCO"@fr ;
+    rdfs:domain ex:HeritageSite ; rdfs:range xsd:integer .
+
+ex:firstEditionYear a rdf:Property ; rdfs:label "annee de premiere edition"@fr ;
+    rdfs:domain ex:Festival ; rdfs:range xsd:integer .
